@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VanLife Connect Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        button { padding: 10px 20px; font-size: 16px; margin: 10px; }
+        #result { margin-top: 20px; padding: 15px; border: 1px solid #ccc; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <h1>🚐 VanLife Connect - Registration Test</h1>
+    
+    <button onclick="testRegistration()">Test User Registration</button>
+    <button onclick="testLogin()">Test User Login</button>
+    
+    <div id="result">Click a button to test...</div>
+
+    <script>
+        async function testRegistration() {
+            try {
+                const response = await fetch('http://localhost:5000/api/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        username: 'vanlifetester',
+                        email: 'test@vanlife.com',
+                        password: 'password123',
+                        name: 'Van Life Tester',
+                        vanType: 'Sprinter Van'
+                    })
+                });
+                
+                const result = await response.json();
+                displayResult(result, response.ok);
+                
+            } catch (error) {
+                displayResult({ error: error.message }, false);
+            }
+        }
+
+        async function testLogin() {
+            try {
+                const response = await fetch('http://localhost:5000/api/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        username: 'mountainexplorer',
+                        email: 'mountain@test.com',
+                        password: 'test123',
+                        name: 'Mountain Explorer',
+                        vanType: 'Class B'
+                    })
+                });
+                
+                const result = await response.json();
+                displayResult(result, response.ok);
+                
+            } catch (error) {
+                displayResult({ error: error.message }, false);
+            }
+        }
+
+        function displayResult(data, isSuccess) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.className = isSuccess ? 'success' : 'error';
+            resultDiv.innerHTML = '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+        }
+    </script>
+</body>
+</html>
